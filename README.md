@@ -111,10 +111,6 @@ Logs use grep-friendly `event=` prefixes, for example:
 - `event=auth.refresh.success`, `event=auth.logout`
 - `event=auth.bearer.invalid`, `event=auth.access_denied`, `event=auth.required` (debug)
 
-## Rate limiting and brute-force protection
-
-**Not implemented** in this repository. In production or interviews, typical mitigations include **per-IP / per-user limits** (e.g. [Bucket4j](https://github.com/bucket4j/bucket4j) or an API gateway), **account lockout** or exponential backoff after failed logins, **CAPTCHA** on login, and **WAF** / edge rules.
-
 ## Security notes
 
 - Seeded users and open **`/api/paseto/*`** endpoints are for **local development** only.
