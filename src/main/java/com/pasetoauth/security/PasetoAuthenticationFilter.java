@@ -67,7 +67,10 @@ public class PasetoAuthenticationFilter extends OncePerRequestFilter {
             SecurityContextHolder.getContext().setAuthentication(authentication);
         } catch (AuthenticationException ex) {
             SecurityContextHolder.clearContext();
-            log.debug("PASETO authentication failed: {}", ex.getMessage());
+            log.warn(
+                    "event=auth.bearer.invalid path={} message={}",
+                    request.getRequestURI(),
+                    ex.getMessage());
             writeUnauthorized(response, "AUTH_TOKEN_INVALID", ex.getMessage());
             return;
         }
